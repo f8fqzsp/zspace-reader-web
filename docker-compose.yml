@@ -10,13 +10,13 @@ services:
     container_name: zspace-reader-web
     restart: unless-stopped
     ports:
-      - "${PORT:-3080}:3080"
+      - "${PORT:-8555}:8555"
     # 桥接模式（默认）：容器通过宿主机 IP 访问极空间 zreader 后端
     # 极空间本机部署时可改用 host 网络模式：注释 ports，启用下方 network_mode，
     # 并将 ZSPACE_URL 设为 http://127.0.0.1:5055
     # network_mode: host
     environment:
-      PORT: "3080"
+      PORT: "8555"
       ZSPACE_URL: "${ZSPACE_URL:-}"
       LOCK_ZSPACE_URL: "${LOCK_ZSPACE_URL:-false}"
       SESSION_SECRET: "${SESSION_SECRET:-}"

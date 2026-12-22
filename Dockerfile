@@ -25,7 +25,7 @@ LABEL org.opencontainers.image.title="ZSpace Reader Web" \
       org.opencontainers.image.licenses="LicenseRef-MITNC-1.0"
 
 ENV NODE_ENV=production \
-    PORT=3080 \
+    PORT=8555 \
     ZSPACE_URL="" \
     LOCK_ZSPACE_URL="false"
 
@@ -48,8 +48,8 @@ RUN chown -R node:node /app
 USER node
 
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
-  CMD node -e "fetch('http://127.0.0.1:' + (process.env.PORT || 3080) + '/api/health').then((r) => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"
+  CMD node -e "fetch('http://127.0.0.1:' + (process.env.PORT || 8555) + '/api/health').then((r) => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"
 
-EXPOSE 3080
+EXPOSE 8555
 
 CMD ["node", "dist-server/server/index.js"]

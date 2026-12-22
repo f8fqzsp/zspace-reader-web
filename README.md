@@ -40,7 +40,7 @@ npm run build
 npm start
 ```
 
-默认访问地址：`http://localhost:3080`。首次打开需在页面填入极空间地址并登录。
+默认访问地址：`http://localhost:8555`。首次打开需在页面填入极空间地址并登录。
 
 ## 极空间 Docker 图形界面部署指南
 
@@ -50,14 +50,14 @@ npm start
    - 公开镜像：`ghcr.io/f8fqzsp/zspace-reader-web:latest`
    - 或先通过 `docker load` 导入离线 `.tar` 镜像（见下文「公开发布镜像说明」）。
 2. **创建容器**：在镜像列表中点击「添加到容器」，容器名称可填 `zspace-reader-web`。
-3. **端口映射**：将容器端口 `3080` 映射到本机端口 `3080`（若本机端口冲突可改用其他宿主机端口）。
+3. **端口映射**：将容器端口 `8555` 映射到本机端口 `8555`（若本机端口冲突可改用其他宿主机端口）。
 4. **环境变量（可选）**：
-   - `PORT=3080`（容器内监听端口，通常无需修改）
+   - `PORT=8555`（容器内监听端口，通常无需修改）
    - `ZSPACE_URL=`（极空间官方 `zreader` 后端地址，留空时在登录页手动填写）
    - `LOCK_ZSPACE_URL=false`
    - `SESSION_SECRET=`（建议填写随机长字符串）
 5. **启动容器**：其余保持默认，点击「应用」并启动。
-6. **访问**：浏览器打开 `http://<极空间IP>:3080`，页面会自动推断极空间 `:5055` 的官方后端地址，使用极空间账号登录即可。
+6. **访问**：浏览器打开 `http://<极空间IP>:8555`，页面会自动推断极空间 `:5055` 的官方后端地址，使用极空间账号登录即可。
 
 > 极空间本机部署时，也可将 `ZSPACE_URL` 设为 `http://127.0.0.1:5055` 并选用 host 网络模式（详见 `docker-compose.yml` 注释）。
 
@@ -69,8 +69,8 @@ npm start
 docker run -d \
   --name zspace-reader-web \
   --restart unless-stopped \
-  -p 3080:3080 \
-  -e PORT=3080 \
+  -p 8555:8555 \
+  -e PORT=8555 \
   -e ZSPACE_URL= \
   -e LOCK_ZSPACE_URL=false \
   -e SESSION_SECRET= \
@@ -128,7 +128,7 @@ docker load -i zspace-reader-web.tar
 
 | 变量 | 默认值 | 说明 |
 | --- | --- | --- |
-| `PORT` | `3080` | 网页端服务监听端口，需与端口映射对应 |
+| `PORT` | `8555` | 网页端服务监听端口，需与端口映射对应 |
 | `ZSPACE_URL` | 空 | 极空间官方 `zreader` 后端地址；留空时在登录页手动填写，同机部署可使用 `http://127.0.0.1:5055` |
 | `LOCK_ZSPACE_URL` | `false` | 设为 `true` 时锁定 `ZSPACE_URL`，不允许前端覆盖后端地址 |
 | `SESSION_SECRET` | 空 | 会话签名密钥，建议设置为随机长字符串 |

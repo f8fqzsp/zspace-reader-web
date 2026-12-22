@@ -29,7 +29,7 @@ import {
   type SessionPayload,
 } from './security.js';
 
-const PORT = Number(process.env.PORT) || 3080;
+const PORT = Number(process.env.PORT) || 8555;
 const ZSPACE_URL = normalizeNasUrl(process.env.ZSPACE_URL || '');
 const LOCK_ZSPACE_URL = parseBoolEnv(process.env.LOCK_ZSPACE_URL);
 const EFFECTIVE_LOCK = LOCK_ZSPACE_URL && Boolean(ZSPACE_URL);
