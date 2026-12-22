@@ -1,0 +1,22 @@
+services:
+  zspace-reader-web:
+    # 方式一（默认）：本地源码构建
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: zspace-reader-web:latest
+    # 方式二：直接拉取公开发布的镜像（注释掉上方 build 后启用）
+    # image: ghcr.io/f8fqzsp/zspace-reader-web:latest
+    container_name: zspace-reader-web
+    restart: unless-stopped
+    ports:
+      - "${PORT:-3080}:3080"
+    # 桥接模式（默认）：容器通过宿主机 IP 访问极空间 zreader 后端
+    # 极空间本机部署时可改用 host 网络模式：注释 ports，启用下方 network_mode，
+    # 并将 ZSPACE_URL 设为 http://127.0.0.1:5055
+    # network_mode: host
+    environment:
+      PORT: "3080"
+      ZSPACE_URL: "${ZSPACE_URL:-}"
+      LOCK_ZSPACE_URL: "${LOCK_ZSPACE_URL:-false}"
+      SESSION_SECRET: "${SESSION_SECRET:-}"

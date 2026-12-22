@@ -1,0 +1,10 @@
+node_modules
+dist
+dist-server
+.git
+.dsh
+.env
+.env.*
+!.env.example
+.github
+*.log
