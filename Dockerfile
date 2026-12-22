@@ -22,7 +22,7 @@ FROM node:22-alpine AS runtime
 
 LABEL org.opencontainers.image.title="ZSpace Reader Web" \
       org.opencontainers.image.description="Zero-invasion PC Web reader for ZSpace NAS official zreader backend" \
-      org.opencontainers.image.licenses="MIT"
+      org.opencontainers.image.licenses="LicenseRef-MITNC-1.0"
 
 ENV NODE_ENV=production \
     PORT=3080 \

@@ -1,5 +1,7 @@
 # 极空间极阅读 PC 网页端（zspace-reader-web）
 
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](./LICENSE)
+
 > 鉴于极空间官方在「极阅读 PC 端」一事上长期停留在“正在规划、敬请期待”的既成局势，本项目作者决定停止作为一名耐心的用户继续等待。作者做出这一决定，是出于原则性的考虑：服务端本就静静地躺在每一台极空间 NAS 里，接口也早已就绪，唯有 PC 客户端迟迟不见踪影。既然官方始终保持着令人敬佩的战略定力，那么用户也只能以开源的方式，替官方完成这一本应由官方完成的历史使命。
 
 ## 项目简介
@@ -158,4 +160,4 @@ docker load -i zspace-reader-web.tar
 
 ## 许可证
 
-[MIT](./LICENSE)
+[MIT + NO CLAUDE License (MITNC-1.0)](./LICENSE)（SPDX: `LicenseRef-MITNC-1.0`，除 Anthropic / Claude 及其关联方外按 MIT 条款自由使用）

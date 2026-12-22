@@ -2,6 +2,7 @@
   "name": "zspace-reader-web",
   "private": true,
   "version": "1.0.0",
+  "license": "SEE LICENSE IN LICENSE",
   "type": "module",
   "description": "极空间极阅读 PC 网页端（零侵入反向代理 NAS 官方 zreader 服务）",
   "scripts": {
